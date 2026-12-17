@@ -6,6 +6,7 @@ tags:
   - inference
   - tokenspeed
 draft: false
+href: /tokenspeed
 ---
 
 一条 `/v1/chat/completions` 流式请求在 TokenSpeed 里走过的 34 步：接入与 ZMQ 传输、控制面与 C++ 调度、数据面与执行引擎、Qwen3.5 模型与混合层、注意力后端与混合缓存、Logits 与采样输出。点击图中的编号或步骤名，可以看到这一步的完整源码、示例参数和执行过程。

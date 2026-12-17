@@ -10,12 +10,21 @@ type Props = {
   canonicalURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
+  /** Send visitors straight to this URL (posts with an `href`). */
+  redirect?: string;
 };
 
 const { site } = config;
 
-const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
-  Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  canonicalURL,
+  pubDatetime,
+  modDatetime,
+  redirect,
+} = Astro.props;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -38,6 +47,7 @@ const structuredData = {
   <Fragment slot="head">
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />
+    {redirect && <meta http-equiv="refresh" content={`0; url=${redirect}`} />}
 
     {
       pubDatetime && (

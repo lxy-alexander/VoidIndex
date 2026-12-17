@@ -21,6 +21,8 @@ const posts = defineCollection({
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
       timezone: z.string().optional(),
+      // Open this URL instead of the post page (e.g. a standalone HTML page in public/).
+      href: z.string().optional(),
     }),
 });
 
